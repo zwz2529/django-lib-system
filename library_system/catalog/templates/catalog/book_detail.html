@@ -1,0 +1,32 @@
+{% extends 'catalog/base.html' %}
+{% block content %}
+    <div class="detail-container">
+        <div class="detail-image">
+            {% if book.cover_image %}
+                <img src="{{ book.cover_image.url }}" alt="{{ book.title }}" style="max-width: 100%; border-radius: 8px;">
+            {% else %}
+                <div class="no-image" style="height: 300px;">Нет обложки</div>
+            {% endif %}
+        </div>
+
+        <div class="detail-info">
+            <h1>{{ book.title }}</h1>
+            <ul>
+                <li><strong>Автор:</strong> {{ book.author }}
+                    {% if book.author.photo %}
+                        <br><img src="{{ book.author.photo.url }}" alt="Фото автора" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; margin-top: 10px;">
+                    {% endif %}
+                </li>
+                <li><strong>Дата публикации:</strong> {{ book.published_date }}</li>
+                <li><strong>Жанры:</strong>
+                    {% for genre in book.genres.all %}
+                        {{ genre.name }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </li>
+                <li><strong>Доступность:</strong> {% if book.is_available %}Да ✅{% else %}Нет ❌{% endif %}</li>
+            </ul>
+            <br>
+            <a href="{% url 'book_list' %}" class="btn">⬅️ Назад</a>
+        </div>
+    </div>
+{% endblock %}
